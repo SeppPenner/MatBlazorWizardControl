@@ -41,12 +41,12 @@ public class RegistrationState
     public bool PreviousButtonDisabled { get; set; } = true;
 
     /// <summary>
-    /// Gets or sets a value indicating whether the next button is disabled or not.
-    /// </summary>
-    public bool NextButtonDisabled { get; set; }
-
-    /// <summary>
     /// Gets or sets the steps.
     /// </summary>
     public int Steps { get; set; }
+
+    /// <summary>
+    /// Gets a value indicating whether the current step is the last one or not.
+    /// </summary>
+    public bool IsLastStep => this.CurrentRegistrationStep == this.Steps - 1;
 }

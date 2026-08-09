@@ -15,7 +15,7 @@
                     <MatButton Disabled="@this.RegistrationState.PreviousButtonDisabled" Type="button" Raised="true" OnClick="this.OnGoToPreviousStep">Previous</MatButton>
                 </div>
                 <div>
-                    <MatButton Disabled="@this.RegistrationState.NextButtonDisabled" Type="submit" Raised="true">Next</MatButton>
+                    <MatButton Type="submit" Raised="true">@(this.RegistrationState.IsLastStep ? "Finish" : "Next")</MatButton>
                 </div>
             </EditForm>
         </WizardElement>
@@ -36,7 +36,7 @@
                     <MatButton Disabled="@this.RegistrationState.PreviousButtonDisabled" Type="button" Raised="true" OnClick="this.OnGoToPreviousStep">Previous</MatButton>
                 </div>
                 <div>
-                    <MatButton Disabled="@this.RegistrationState.NextButtonDisabled" Type="submit" Raised="true">Next</MatButton>
+                    <MatButton Type="submit" Raised="true">@(this.RegistrationState.IsLastStep ? "Finish" : "Next")</MatButton>
                 </div>
             </EditForm>
         </WizardElement>

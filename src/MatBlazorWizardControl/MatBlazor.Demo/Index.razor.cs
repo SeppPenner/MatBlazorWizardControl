@@ -34,12 +34,11 @@ public class IndexBase : ComponentBase
     }
 
     /// <summary>
-    /// The method that is called when the second step is submitted with valid data.
+    /// The method that is called when the second and last step is submitted with valid data.
     /// </summary>
     protected void OnSecondStepValidSubmit()
     {
         SomethingElse();
-        this.OnGoToNextStep();
     }
 
     /// <summary>
@@ -53,7 +52,7 @@ public class IndexBase : ComponentBase
         }
 
         this.RegistrationState.CurrentRegistrationStep -= 1;
-        this.LockButtons();
+        this.LockPreviousButton();
         this.StateHasChanged();
     }
 
@@ -68,7 +67,7 @@ public class IndexBase : ComponentBase
         }
 
         this.RegistrationState.CurrentRegistrationStep += 1;
-        this.LockButtons();
+        this.LockPreviousButton();
         this.StateHasChanged();
     }
 
@@ -89,11 +88,10 @@ public class IndexBase : ComponentBase
     }
 
     /// <summary>
-    /// Locks the buttons if necessary.
+    /// Locks the previous button if the first step is shown.
     /// </summary>
-    private void LockButtons()
+    private void LockPreviousButton()
     {
         this.RegistrationState.PreviousButtonDisabled = this.RegistrationState.CurrentRegistrationStep == 0;
-        this.RegistrationState.NextButtonDisabled = this.RegistrationState.CurrentRegistrationStep == this.RegistrationState.Steps - 1;
     }
 }
