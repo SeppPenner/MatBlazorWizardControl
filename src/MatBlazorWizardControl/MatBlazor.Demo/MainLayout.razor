@@ -1,9 +1,9 @@
-@inherits LayoutComponentBase
+@inherits MainLayoutBase
 
 <MatAppBar Style="z-index: 100;" Class="mat">
     <MatAppBarRow>
         <MatAppBarSection>
-            <MatIconButton Icon="menu" OnClick="@((e) => MenuButtonClicked())"></MatIconButton>
+            <MatIconButton Icon="menu" OnClick="@((e) => this.OnMenuButtonClicked())"></MatIconButton>
             <MatAppBarTitle>MatBlazor - Material Design components for Blazor and Razor Components</MatAppBarTitle>
         </MatAppBarSection>
     </MatAppBarRow>
@@ -11,14 +11,14 @@
 
 <MatDrawerContainer Style="width: 100vw; height: 100vh;" Class="mat">
 
-    <MatHidden Breakpoint="@MatBreakpoint.SM" Direction="@MatHiddenDirection.Up" HiddenChanged="@ModelDrawerHiddenChanged">
+    <MatHidden Breakpoint="@MatBreakpoint.SM" Direction="@MatHiddenDirection.Up" HiddenChanged="@this.OnDrawerHiddenChanged">
         <ChildContent>
-            <MatDrawer @bind-Opened="@_navMenuOpened" Mode="@MatDrawerMode.Modal">
+            <MatDrawer @bind-Opened="@this.NavigationMenuOpened" Mode="@MatDrawerMode.Modal">
                 <MatAppBarAdjust></MatAppBarAdjust>
             </MatDrawer>
         </ChildContent>
         <ElseContent>
-            <MatDrawer @bind-Opened="@_navMenuOpened" Mode="@MatDrawerMode.Dismissible">
+            <MatDrawer @bind-Opened="@this.NavigationMenuOpened" Mode="@MatDrawerMode.Dismissible">
                 <MatAppBarAdjust></MatAppBarAdjust>
             </MatDrawer>
         </ElseContent>
@@ -26,37 +26,7 @@
 
     <MatDrawerContent Style="padding-left: 25px; padding-right: 25px;">
         <MatAppBarAdjust></MatAppBarAdjust>
-        @Body
+        @this.Body
     </MatDrawerContent>
 
 </MatDrawerContainer>
-
-@code {
-
-    protected void ModelDrawerHiddenChanged(bool hidden)
-    {
-        if (!hidden)
-        {
-            _navMenuOpened = false;
-        }
-    }
-
-    bool _navMenuOpened = true;
-
-    void MenuButtonClicked()
-    {
-        _navMenuOpened = !_navMenuOpened;
-        this.StateHasChanged();
-    }
-
-
-    protected override async Task OnAfterRenderAsync(bool firstRender)
-    {
-        await base.OnAfterRenderAsync(firstRender);
-    }
-
-    protected override async Task OnInitializedAsync()
-    {
-        await base.OnInitializedAsync();
-    }
-}
