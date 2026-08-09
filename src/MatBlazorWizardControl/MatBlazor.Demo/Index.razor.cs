@@ -17,7 +17,6 @@ public class IndexBase : ComponentBase
     /// <summary>
     /// Gets or sets the registration state.
     /// </summary>
-    [CascadingParameter]
     public RegistrationState RegistrationState { get; set; } = new RegistrationState(2);
 
     /// <summary>
