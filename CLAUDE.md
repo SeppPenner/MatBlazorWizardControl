@@ -35,13 +35,16 @@ dotnet run --project src/MatBlazorWizardControl/MatBlazor.Demo.ServerApp   # htt
 dotnet run --project src/MatBlazorWizardControl/MatBlazor.Demo.ClientApp   # http://localhost:62766
 ```
 
-- `MatBlazor.Demo` and `MatBlazor.Demo.ClientApp` target `net9.0`, `MatBlazor.Demo.ServerApp`
-  targets `net9.0-windows`, so building the whole solution needs Windows.
+- `MatBlazor.Demo` and `MatBlazor.Demo.ClientApp` target `net10.0`, `MatBlazor.Demo.ServerApp`
+  targets `net10.0-windows`, so building the whole solution needs Windows.
 - `TreatWarningsAsErrors` is enabled in all three projects. Every warning breaks the build,
   including the analyzer rules configured in `src/MatBlazorWizardControl/.editorconfig` at severity
   `warning` (for example `IDE0005` for unused usings and the `this.` qualification rules).
 - `NuGetAudit` runs in `all` mode, so vulnerable transitive packages also fail the build. `NU1803`
   (HTTP source usage during restore) is the one warning that is suppressed via `NoWarn`.
+- Since .NET 10, NuGet prunes packages that the shared framework already provides. Do not add a
+  `PackageReference` to one of them (`System.Net.Http.Json` for example), it fails the build with
+  `NU1510` because warnings are errors.
 - MatBlazor is pinned to 2.10.0 in all three projects. Check component APIs against that version,
   not against newer documentation.
 - **There are no tests in this repository.** Never claim a test run happened. Verification means a
@@ -68,8 +71,11 @@ Follow the surrounding code, it is consistent throughout:
 
 ## Releasing
 
+- Version numbers come from GitVersion.MsBuild, do not edit assembly versions by hand. GitVersion
+  derives the version from the latest git tag (`1.0.9`, `1.0.8`, ...), so a release means tagging
+  the commit, not editing a version property.
 - Add an entry at the top of `Changelog.md` in the existing format:
-  `* **Version 1.0.9.0 (2025-01-07)** : Short description.`
+  `* **Version 1.0.10.0 (2026-08-09)** : Short description.`
 - There is no installer, no publish script and no CI configuration in this repository. The AppVeyor
   badge in `README.md` points to a build that is configured outside of the repository, and
   `.github/workflows` is empty.
