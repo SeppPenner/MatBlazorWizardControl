@@ -56,7 +56,8 @@ public class WizardControlBase : ComponentBase
             }
             else
             {
-                var progress = value / (double)this.Steps * 100;
+                // MatProgressBar expects a fraction between 0 and 1, not a percentage.
+                var progress = value / (double)this.Steps;
                 this.Progress = progress > 1 ? 1 : progress;
             }
 
