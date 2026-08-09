@@ -15,9 +15,62 @@ namespace MatBlazor.Demo;
 public class MainLayoutBase : LayoutComponentBase
 {
     /// <summary>
+    /// Gets the primary colours that can be picked in the theme menu.
+    /// </summary>
+    protected static IReadOnlyDictionary<string, string> ThemeColors { get; } = new Dictionary<string, string>
+    {
+        ["Indigo"] = "#3f51b5",
+        ["Teal"] = "#009688",
+        ["Deep orange"] = "#ff5722",
+        ["Blue grey"] = "#607d8b"
+    };
+
+    /// <summary>
+    /// Gets or sets the theme of the application, provided by the MatThemeProvider of the host.
+    /// </summary>
+    [CascadingParameter]
+    protected MatTheme? Theme { get; set; }
+
+    /// <summary>
+    /// Gets or sets the button that opens the theme menu.
+    /// </summary>
+    [NotNull]
+    protected BaseMatIconButton? ThemeButton { get; set; }
+
+    /// <summary>
+    /// Gets or sets the menu that holds the available theme colours.
+    /// </summary>
+    [NotNull]
+    protected BaseMatMenu? ThemeMenu { get; set; }
+
+    /// <summary>
     /// Gets or sets a value indicating whether the navigation drawer is opened or not.
     /// </summary>
     protected bool NavigationMenuOpened { get; set; } = true;
+
+    /// <summary>
+    /// The method that is called when the theme button is clicked.
+    /// </summary>
+    /// <returns>A <see cref="Task"/> representing any asynchronous operation.</returns>
+    protected async Task OnThemeButtonClicked()
+    {
+        await this.ThemeMenu.OpenAsync(this.ThemeButton.Ref);
+    }
+
+    /// <summary>
+    /// The method that is called when a colour is picked in the theme menu.
+    /// </summary>
+    /// <param name="color">The picked colour.</param>
+    protected void OnThemeColorPicked(string color)
+    {
+        if (this.Theme is null)
+        {
+            return;
+        }
+
+        this.Theme.Primary = color;
+        this.Theme.ThemeHasChanged();
+    }
 
     /// <summary>
     /// The method that is called when the visibility of the navigation drawer changed.

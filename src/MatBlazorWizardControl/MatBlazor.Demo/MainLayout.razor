@@ -6,8 +6,20 @@
             <MatIconButton Icon="menu" OnClick="@((e) => this.OnMenuButtonClicked())"></MatIconButton>
             <MatAppBarTitle>MatBlazor - Material Design components for Blazor and Razor Components</MatAppBarTitle>
         </MatAppBarSection>
+        <MatAppBarSection Align="@MatAppBarSectionAlign.End">
+            <MatIconButton @ref="this.ThemeButton" Icon="invert_colors" OnClick="@((e) => this.OnThemeButtonClicked())"></MatIconButton>
+        </MatAppBarSection>
     </MatAppBarRow>
 </MatAppBar>
+
+<MatMenu @ref="this.ThemeMenu">
+    <MatList>
+        @foreach (var themeColor in ThemeColors)
+        {
+            <MatListItem OnClick="@(() => this.OnThemeColorPicked(themeColor.Value))">@themeColor.Key</MatListItem>
+        }
+    </MatList>
+</MatMenu>
 
 <MatDrawerContainer Style="width: 100vw; height: 100vh;" Class="mat">
 
