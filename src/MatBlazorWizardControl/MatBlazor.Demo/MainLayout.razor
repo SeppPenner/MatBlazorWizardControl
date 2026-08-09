@@ -6,10 +6,6 @@
             <MatIconButton Icon="menu" OnClick="@((e) => MenuButtonClicked())"></MatIconButton>
             <MatAppBarTitle>MatBlazor - Material Design components for Blazor and Razor Components</MatAppBarTitle>
         </MatAppBarSection>
-        <MatAppBarSection Align="@MatAppBarSectionAlign.End">
-            <MatIconButton @ref="themeButton" Icon="invert_colors" OnClick="@((e) => OnClick(e))">
-            </MatIconButton>
-        </MatAppBarSection>
     </MatAppBarRow>
 </MatAppBar>
 
@@ -37,41 +33,12 @@
 
 @code {
 
-    [NotNull]
-    protected BaseMatIconButton? themeButton { get; set; }
-
-    [NotNull]
-    protected BaseMatMenu? Menu { get; set; }
-
-    [CascadingParameter]
-    protected MatTheme? theme { get; set; }
-
-    public string ThemePrimary
-    {
-        get => theme?.Primary ?? string.Empty;
-        set
-        {
-            if (this.theme is null)
-            {
-                return;
-            }
-
-            theme.Primary = value;
-            theme.ThemeHasChanged();
-        }
-    }
-
     protected void ModelDrawerHiddenChanged(bool hidden)
     {
         if (!hidden)
         {
             _navMenuOpened = false;
         }
-    }
-
-    public void OnClick(MouseEventArgs e)
-    {
-        this.Menu.OpenAsync(themeButton.Ref);
     }
 
     bool _navMenuOpened = true;
