@@ -26,6 +26,24 @@ public class IndexBase : ComponentBase
     public ExampleParameters Parameters { get; set; } = new ExampleParameters();
 
     /// <summary>
+    /// The method that is called when the first step is submitted with valid data.
+    /// </summary>
+    protected void OnFirstStepValidSubmit()
+    {
+        Something();
+        this.OnGoToNextStep();
+    }
+
+    /// <summary>
+    /// The method that is called when the second step is submitted with valid data.
+    /// </summary>
+    protected void OnSecondStepValidSubmit()
+    {
+        SomethingElse();
+        this.OnGoToNextStep();
+    }
+
+    /// <summary>
     /// The method that is called when the button is clicked to go to the previous step.
     /// </summary>
     protected void OnGoToPreviousStep()
