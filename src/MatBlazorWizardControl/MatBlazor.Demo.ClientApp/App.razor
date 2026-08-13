@@ -1,6 +1,8 @@
+@inherits AppBase
+
 <MatToastContainer />
 
-<MatThemeProvider Theme="@theme">
+<MatThemeProvider Theme="@this.Theme">
     <Router AppAssembly=typeof(MatBlazor.Demo.Index).Assembly>
         <Found Context="routeData">
             <RouteView RouteData="@routeData" DefaultLayout="typeof(MatBlazor.Demo.MainLayout)" />
@@ -11,9 +13,3 @@
         </NotFound>
     </Router>
 </MatThemeProvider>
-
-
-@code
-{
-    MatTheme theme = new MatTheme();
-}
