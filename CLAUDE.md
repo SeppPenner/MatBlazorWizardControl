@@ -17,15 +17,19 @@ Solution `src/MatBlazorWizardControl/MatBlazorWizardControl.sln` with three proj
     while `Step` equals `CurrentStep`.
   - `Index.razor` / `Index.razor.cs`: the demo page with the two example steps, the previous and
     next buttons and the button locking logic.
-  - `RegistrationState.cs`: the state that is passed around as a `CascadingParameter`.
+  - `RegistrationState.cs`: the state of the demo page. `IndexBase` owns one instance and passes
+    the values down as normal component parameters, it is not a `CascadingParameter`.
   - `ExampleParameters.cs`: the demo form model with data annotations.
-  - `MainLayout.razor`: the layout, includes the `MatToastContainer`.
+  - `MainLayout.razor` / `MainLayout.razor.cs`: the layout with the app bar, the navigation drawer
+    and the theme menu. The theme itself comes in as a `CascadingParameter` of type `MatTheme`,
+    supplied by the `MatThemeProvider` in the `App.razor` of the host.
 - `MatBlazor.Demo.ClientApp` (`Microsoft.NET.Sdk.BlazorWebAssembly`): Blazor WebAssembly host.
 - `MatBlazor.Demo.ServerApp` (`Microsoft.NET.Sdk.Web`): Blazor Server host, still uses the classic
   `Startup.cs` with `ConfigureServices` and `Configure`.
 
 Both host projects reference `MatBlazor.Demo` and only provide `App.razor`, `_Imports.razor` and
-the hosting plumbing. A change to the control belongs in `MatBlazor.Demo`, not in a host.
+the hosting plumbing. Their `App.razor` holds the `MatToastContainer`, the `MatThemeProvider` and
+the router. A change to the control belongs in `MatBlazor.Demo`, not in a host.
 
 ## Build and run
 
@@ -68,6 +72,14 @@ Follow the surrounding code, it is consistent throughout:
 - Analyzer warnings are fixed, not silenced. The only accepted `#pragma warning disable` are the two
   that already exist and cannot be resolved: `BL0007` on `WizardControl.CurrentStep` (the setter has
   to do work) and `IDE0065` around the global usings. Do not add new ones.
+
+## Git
+
+- **Never use `git commit --amend`**, not even for a commit that has not been pushed yet. Write a
+  follow up commit instead. The versions of this repository come from GitVersion and are derived
+  from tags that sit on exact commits, so rewriting a commit silently changes what a tag points at.
+- The same goes for every other form of history rewriting (`rebase`, `reset --hard` on pushed
+  commits, force pushes). If something is wrong, fix it with a new commit.
 
 ## Releasing
 
