@@ -1,5 +1,6 @@
 # Change history
 
+* **Version 1.0.12.0 (2026-12-18)** : Updated the NuGet packages and added Net 11.0 as a target framework.
 * **Version 1.0.11.0 (2026-08-13)** : Updated Nuget packages.
 * **Version 1.0.10.0 (2026-08-09)** : Updated Nuget packages, added GitVersion, moved to Net 10.0, fixed the crash when clicking the theme button and gave it a working theme menu, fixed the progress calculation of the wizard control, fixed the steps skipping their validation, let the last step of the wizard be finished.
 * **Version 1.0.9.0 (2025-01-07)** : Updated Nuget packages, added audit mode, moved to Net9.0.
